@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elite Autos - Premium luxury and exotic car dealership. Explore certified high-performance vehicles with flexible financing and white-glove service.">
+    <meta name="keywords" content="luxury cars, exotic cars, premium vehicles, sports cars, automotive dealership">
+    <meta name="author" content="Elite Autos">
+    <meta property="og:title" content="Elite Autos - Drive the Future Today">
+    <meta property="og:description" content="Discover the world's most exclusive luxury and performance vehicles.">
+    <meta property="og:type" content="website">
+    <title>Elite Autos - Luxury Performance Vehicles | Premium Car Dealership</title>
+    
+    <style>
+        /* ============================================
+           FOUNDATIONAL RESET & VARIABLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette */
+            --color-black: #000000;
+            --color-silver: #C0C0C0;
+            --color-silver-dark: #808080;
+            --color-red: #8B0000;
+            --color-red-bright: #B91C1C;
+            --color-white: #FFFFFF;
+            --color-overlay: rgba(0, 0, 0, 0.6);
+            --color-overlay-light: rgba(0, 0, 0, 0.3);
+            
+            /* Typography */
+            --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-heading: 'Georgia', serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Shadows */
+            --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.5);
+            --shadow-strong: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            transition: background var(--transition-smooth);
+        }
+
+        .navigation.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-silver);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--color-red-bright);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--color-silver);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-red-bright);
+            transition: width var(--transition-smooth);
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-white);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--color-silver);
+            transition: all var(--transition-fast);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, 
+                rgba(0,0,0,0.4) 0%, 
+                rgba(0,0,0,0.6) 50%, 
+                rgba(0,0,0,0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: var(--spacing-md);
+            max-width: 900px;
+            animation: fadeInUp 1.2s var(--transition-slow);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--color-white), var(--color-silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--color-silver);
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-bright));
+            color: var(--color-white);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-silver);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-silver);
+            color: var(--color-black);
+            border-color: var(--color-white);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--color-silver);
+        }
+
+        /* ============================================
+           SECTION CONTAINER
+           ============================================ */
+        .section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 2px;
+            color: var(--color-silver);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--color-red-bright);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-silver-dark);
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           INVENTORY SECTION
+           ============================================ */
+        .inventory {
+            background: linear-gradient(to bottom, var(--color-black), #0a0a0a);
+        }
+
+        .inventory-carousel {
+            position: relative;
+            overflow: hidden;
+            margin-top: var(--spacing-md);
+        }
+
+        .inventory-track {
+            display: flex;
+            gap: var(--spacing-md);
+            transition: transform var(--transition-slow);
+        }
+
+        .car-card {
+            min-width: calc(33.333% - var(--spacing-md));
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .car-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+            opacity: 0;
+            transition: opacity 0.3s ease-in;
+        }
+
+        .car-image.loaded {
+            opacity: 1;
+        }
+
+        .car-card:hover .car-image {
+            transform: scale(1.1);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--color-red-bright);
+            color: var(--color-white);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .car-info {
+            padding: var(--spacing-md);
+        }
+
+        .car-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-white);
+        }
+
+        .car-specs {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-sm) 0;
+            flex-wrap: wrap;
+        }
+
+        .car-spec {
+            font-size: 0.85rem;
+            color: var(--color-silver-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-spec::before {
+            content: '•';
+            color: var(--color-red-bright);
+            font-weight: 700;
+        }
+
+        .car-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-silver);
+            margin-top: var(--spacing-sm);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .carousel-btn {
+            background: var(--color-silver-dark);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            color: var(--color-white);
+            font-size: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+            background: var(--color-red-bright);
+            transform: scale(1.1);
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ============================================
+           WHY CHOOSE US SECTION
+           ============================================ */
+        .why-choose {
+            background: #0a0a0a;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            border-radius: 8px;
+            transition: all var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-red-bright);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-bright));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: transform var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-silver);
+        }
+
+        .feature-description {
+            color: var(--color-silver-dark);
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials {
+            background: linear-gradient(to bottom, #0a0a0a, var(--color-black));
+        }
+
+        .testimonial-slider {
+            position: relative;
+            max-width: 900px;
+            margin: var(--spacing-lg) auto 0;
+            min-height: 300px;
+        }
+
+        .testimonial-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-slow), visibility var(--transition-slow);
+            text-align: center;
+            padding: var(--spacing-lg);
+        }
+
+        .testimonial-item.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--color-silver);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--color-red-bright);
+            line-height: 0;
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.95rem;
+            color: var(--color-silver-dark);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-silver-dark);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .testimonial-dot.active {
+            background: var(--color-red-bright);
+            transform: scale(1.3);
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact {
+            background: #0a0a0a;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .contact-form {
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-silver);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-black);
+            border: 1px solid var(--color-silver-dark);
+            border-radius: 4px;
+            color: var(--color-white);
+            font-size: 1rem;
+            font-family: var(--font-primary);
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-red-bright);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+            border: 1px solid var(--color-silver-dark);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(90%) contrast(90%);
+        }
+
+        .contact-details {
+            margin-top: var(--spacing-md);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-silver);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--color-red-bright);
+            min-width: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--color-black);
+            border: 1px solid var(--color-silver-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-silver);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--color-red-bright);
+            color: var(--color-white);
+            border-color: var(--color-red-bright);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--color-black);
+            padding: var(--spacing-md);
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-text {
+            color: var(--color-silver-dark);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1024px) {
+            .car-card {
+                min-width: calc(50% - var(--spacing-md));
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 80%;
+                max-width: 300px;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: var(--spacing-xl) var(--spacing-md);
+                transition: right var(--transition-smooth);
+                box-shadow: var(--shadow-strong);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .car-card {
+                min-width: 100%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Spinner for Images */
+        .loading {
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            margin: -20px 0 0 -20px;
+            border: 4px solid var(--color-silver-dark);
+            border-top-color: var(--color-red-bright);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navigation" id="navigation">
+        <div class="nav-container">
+            <div class="logo">ELITE <span>AUTOS</span></div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+                <li><a href="#why-choose">Services</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAACKBtZGF0AAACrgYF//+q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE0OCByMjY0MyA1YzY1NzA0IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAxNSAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTMgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDExMyBtZT1oZXggc3VibWU9NyBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MSA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tMiB0aHJlYWRzPTYgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MSBiX2JpYXM9MCBkaXJlY3Q9MSB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTI1MCBrZXlpbnRfbWluPTI1IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAA" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Drive the Future Today</h1>
+            <p class="hero-subtitle">Experience Unparalleled Luxury & Performance</p>
+            <div class="hero-cta">
+                <a href="#inventory" class="btn btn-primary">Explore Inventory</a>
+                <a href="#contact" class="btn btn-secondary">Book a Test Drive</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- INVENTORY SECTION -->
+    <section class="section inventory" id="inventory">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Premium Collection</h2>
+            <p class="section-subtitle fade-in">Handpicked Excellence. Every Vehicle Certified.</p>
+            
+            <div class="inventory-carousel">
+                <div class="inventory-track" id="inventoryTrack">
+                    <!-- Car cards will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn" aria-label="Previous">‹</button>
+                <button class="carousel-btn" id="nextBtn" aria-label="Next">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="section why-choose" id="why-choose">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Why Elite Autos</h2>
+            <p class="section-subtitle fade-in">Exceptional Service. Unmatched Quality.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">Certified Luxury Vehicles</h3>
+                    <p class="feature-description">Every vehicle undergoes a rigorous 200-point inspection. Only the finest automobiles earn our certification, ensuring you drive with complete confidence and peace of mind.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Flexible Financing Options</h3>
+                    <p class="feature-description">Competitive rates and personalized financing solutions tailored to your unique needs. Our financial experts work with premium lenders to secure the best terms for your investment.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">24/7 Roadside Assistance</h3>
+                    <p class="feature-description">Premium concierge service at your fingertips. From coast to coast, our elite support team ensures you're never alone on the road. Your journey, our priority.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section testimonials" id="testimonials">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Client Experiences</h2>
+            <p class="section-subtitle fade-in">Trusted by discerning drivers worldwide</p>
+            
+            <div class="testimonial-slider" id="testimonialSlider">
+                <!-- Testimonials will be generated by JavaScript -->
+            </div>
+
+            <div class="testimonial-dots" id="testimonialDots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Schedule Your Experience</h2>
+            <p class="section-subtitle fade-in">Begin your journey to automotive excellence</p>
+            
+            <div class="contact-container">
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interest">Vehicle of Interest</label>
+                            <select id="interest" name="interest">
+                                <option value="">Select a vehicle</option>
+                                <option value="porsche">Porsche 911 Turbo S</option>
+                                <option value="lamborghini">Lamborghini Huracán EVO</option>
+                                <option value="ferrari">Ferrari F8 Tributo</option>
+                                <option value="mclaren">McLaren 720S</option>
+                                <option value="aston">Aston Martin DB11</option>
+                                <option value="bentley">Bentley Continental GT</option>
+                                <option value="other">Other / General Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Schedule Test Drive</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info fade-in">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.6173963605544!2d-73.98784168459395!3d40.74844097932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Showroom Location</strong><br>
+                                123 Luxury Boulevard<br>
+                                Beverly Hills, CA 90210
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Phone</strong><br>
+                                +1 (310) 555-ELITE<br>
+                                Available 24/7
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <strong>Email</strong><br>
+                                concierge@eliteautos.com<br>
+                                info@eliteautos.com
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook">f</a>
+                            <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                            <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p class="footer-text">&copy; 2026 Elite Autos. All Rights Reserved. Luxury Redefined.</p>
+    </footer>
+
+    <script>
+        /**
+         * ELITE AUTOS - PRODUCTION JAVASCRIPT
+         * Vanilla JS implementation with performance optimization
+         * @author Senior Front-End Architect
+         * @version 1.0.0
+         */
+
+        // ============================================
+        // CONFIGURATION & DATA
+        // ============================================
+
+        const carInventory = [
+            {
+                name: 'Porsche 911 Turbo S',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%23C0C0C0" d="M200 250 L300 200 L500 200 L600 250 L580 320 L220 320 Z"/%3E%3Cellipse cx="280" cy="320" rx="40" ry="40" fill="%23333"/%3E%3Cellipse cx="520" cy="320" rx="40" ry="40" fill="%23333"/%3E%3Cpath fill="%238B0000" d="M480 220 L560 220 L560 260 L480 260 Z"/%3E%3Ctext x="400" y="460" font-family="Arial" font-size="24" fill="%23C0C0C0" text-anchor="middle"%3EPorsche 911 Turbo S%3C/text%3E%3C/svg%3E',
+                specs: ['3.8L Twin-Turbo', '640 HP', '8-Speed PDK'],
+                price: '$207,000',
+                badge: 'New Arrival'
+            },
+            {
+                name: 'Lamborghini Huracán EVO',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%23FFD700" d="M180 260 L280 210 L520 210 L620 260 L600 330 L200 330 Z"/%3E%3Cellipse cx="270" cy="330" rx="42" ry="42" fill="%23333"/%3E%3Cellipse cx="530" cy="330" rx="42" ry="42" fill="%23333"/%3E%3Cpath fill="%238B0000" d="M460 230 L580 230 L580 270 L460 270 Z"/%3E%3Ctext x="400" y="470" font-family="Arial" font-size="24" fill="%23FFD700" text-anchor="middle"%3ELamborghini Huracán EVO%3C/text%3E%3C/svg%3E',
+                specs: ['5.2L V10', '631 HP', '7-Speed Dual-Clutch'],
+                price: '$274,390',
+                badge: 'Featured'
+            },
+            {
+                name: 'Ferrari F8 Tributo',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%23DC143C" d="M190 255 L290 205 L510 205 L610 255 L590 325 L210 325 Z"/%3E%3Cellipse cx="275" cy="325" rx="40" ry="40" fill="%23222"/%3E%3Cellipse cx="525" cy="325" rx="40" ry="40" fill="%23222"/%3E%3Cpath fill="%23FFD700" d="M300 215 L320 215 L320 245 L300 245 Z"/%3E%3Ctext x="400" y="465" font-family="Arial" font-size="24" fill="%23DC143C" text-anchor="middle"%3EFerrari F8 Tributo%3C/text%3E%3C/svg%3E',
+                specs: ['3.9L Twin-Turbo V8', '710 HP', '7-Speed F1 DCT'],
+                price: '$283,950',
+                badge: 'Exclusive'
+            },
+            {
+                name: 'McLaren 720S',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%23FF8C00" d="M185 258 L285 208 L515 208 L615 258 L595 328 L205 328 Z"/%3E%3Cellipse cx="272" cy="328" rx="41" ry="41" fill="%232F2F2F"/%3E%3Cellipse cx="528" cy="328" rx="41" ry="41" fill="%232F2F2F"/%3E%3Cpath fill="%23000" d="M470 225 L570 225 L570 265 L470 265 Z" opacity="0.3"/%3E%3Ctext x="400" y="468" font-family="Arial" font-size="24" fill="%23FF8C00" text-anchor="middle"%3EMcLaren 720S%3C/text%3E%3C/svg%3E',
+                specs: ['4.0L Twin-Turbo V8', '710 HP', '7-Speed SSG'],
+                price: '$299,000',
+                badge: 'Performance'
+            },
+            {
+                name: 'Aston Martin DB11',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%23006400" d="M195 262 L285 215 L515 215 L605 262 L585 330 L215 330 Z"/%3E%3Cellipse cx="278" cy="330" rx="40" ry="40" fill="%231C1C1C"/%3E%3Cellipse cx="522" cy="330" rx="40" ry="40" fill="%231C1C1C"/%3E%3Cpath fill="%23C0C0C0" d="M320 225 L340 225 L340 250 L320 250 Z"/%3E%3Ctext x="400" y="467" font-family="Arial" font-size="24" fill="%23006400" text-anchor="middle"%3EAston Martin DB11%3C/text%3E%3C/svg%3E',
+                specs: ['5.2L Twin-Turbo V12', '630 HP', '8-Speed Automatic'],
+                price: '$241,000',
+                badge: 'Elegant'
+            },
+            {
+                name: 'Bentley Continental GT',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Crect fill="%23000" width="800" height="500"/%3E%3Cpath fill="%234169E1" d="M190 265 L280 220 L520 220 L610 265 L590 332 L210 332 Z"/%3E%3Cellipse cx="273" cy="332" rx="42" ry="42" fill="%23282828"/%3E%3Cellipse cx="527" cy="332" rx="42" ry="42" fill="%23282828"/%3E%3Cpath fill="%23C0C0C0" d="M310 235 L330 235 L330 260 L310 260 Z"/%3E%3Ctext x="400" y="472" font-family="Arial" font-size="24" fill="%234169E1" text-anchor="middle"%3EBentley Continental GT%3C/text%3E%3C/svg%3E',
+                specs: ['6.0L W12', '626 HP', '8-Speed Dual-Clutch'],
+                price: '$236,100',
+                badge: 'Luxury'
+            }
+        ];
+
+        const testimonials = [
+            {
+                text: 'Elite Autos transformed my car buying experience. The attention to detail and white-glove service exceeded every expectation. My Porsche 911 is perfection.',
+                author: 'Michael Chen',
+                role: 'Tech Executive'
+            },
+            {
+                text: 'From the first consultation to delivery, the team demonstrated unparalleled professionalism. The financing process was seamless, and my Lamborghini arrived flawlessly prepared.',
+                author: 'Sophia Rodriguez',
+                role: 'Investment Banker'
+            },
+            {
+                text: 'I have purchased three vehicles through Elite Autos. Their commitment to excellence and customer satisfaction is unmatched in the luxury automotive industry.',
+                author: 'James Wellington III',
+                role: 'Real Estate Developer'
+            },
+            {
+                text: 'The concierge service is extraordinary. When I had a minor concern with my Ferrari, their team resolved it within hours. This is true luxury ownership.',
+                author: 'Alexandra Kim',
+                role: 'Fashion Designer'
+            }
+        ];
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+
+        let currentCarIndex = 0;
+        let currentTestimonialIndex = 0;
+        let testimonialInterval;
+        let isAutoPlaying = true;
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+
+        const elements = {
+            navigation: document.getElementById('navigation'),
+            mobileMenuToggle: document.getElementById('mobileMenuToggle'),
+            navMenu: document.getElementById('navMenu'),
+            inventoryTrack: document.getElementById('inventoryTrack'),
+            prevBtn: document.getElementById('prevBtn'),
+            nextBtn: document.getElementById('nextBtn'),
+            testimonialSlider: document.getElementById('testimonialSlider'),
+            testimonialDots: document.getElementById('testimonialDots'),
+            contactForm: document.getElementById('contactForm'),
+            fadeElements: document.querySelectorAll('.fade-in')
+        };
+
+        // ============================================
+        // NAVIGATION FUNCTIONALITY
+        // ============================================
+
+        function initNavigation() {
+            // Scroll effect on navigation
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    elements.navigation.classList.add('scrolled');
+                } else {
+                    elements.navigation.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            elements.mobileMenuToggle.addEventListener('click', () => {
+                elements.mobileMenuToggle.classList.toggle('active');
+                elements.navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu on link click
+            elements.navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    elements.mobileMenuToggle.classList.remove('active');
+                    elements.navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // ============================================
+        // INVENTORY CAROUSEL
+        // ============================================
+
+        function renderCarInventory() {
+            elements.inventoryTrack.innerHTML = carInventory.map((car, index) => `
+                <div class="car-card" data-index="${index}">
+                    <div class="car-image-container loading">
+                        <img 
+                            src="${car.image}" 
+                            alt="${car.name}" 
+                            class="car-image"
+                            loading="lazy"
+                            onload="this.classList.add('loaded'); this.parentElement.classList.remove('loading');"
+                        >
+                        ${car.badge ? `<div class="car-badge">${car.badge}</div>` : ''}
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">${car.name}</h3>
+                        <div class="car-specs">
+                            ${car.specs.map(spec => `<span class="car-spec">${spec}</span>`).join('')}
+                        </div>
+                        <div class="car-price">${car.price}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCarouselPosition();
+        }
+
+        function updateCarouselPosition() {
+            const cardWidth = elements.inventoryTrack.querySelector('.car-card').offsetWidth;
+            const gap = 32; // 2rem converted to pixels
+            const offset = -(currentCarIndex * (cardWidth + gap));
+            elements.inventoryTrack.style.transform = `translateX(${offset}px)`;
+
+            // Update button states
+            elements.prevBtn.disabled = currentCarIndex === 0;
+            elements.nextBtn.disabled = currentCarIndex >= carInventory.length - getVisibleCards();
+        }
+
+        function getVisibleCards() {
+            const width = window.innerWidth;
+            if (width < 768) return 1;
+            if (width < 1024) return 2;
+            return 3;
+        }
+
+        function initCarousel() {
+            renderCarInventory();
+
+            elements.prevBtn.addEventListener('click', () => {
+                if (currentCarIndex > 0) {
+                    currentCarIndex--;
+                    updateCarouselPosition();
+                }
+            });
+
+            elements.nextBtn.addEventListener('click', () => {
+                if (currentCarIndex < carInventory.length - getVisibleCards()) {
+                    currentCarIndex++;
+                    updateCarouselPosition();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' && currentCarIndex > 0) {
+                    currentCarIndex--;
+                    updateCarouselPosition();
+                } else if (e.key === 'ArrowRight' && currentCarIndex < carInventory.length - getVisibleCards()) {
+                    currentCarIndex++;
+                    updateCarouselPosition();
+                }
+            });
+
+            // Touch support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            elements.inventoryTrack.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            elements.inventoryTrack.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                if (touchEndX < touchStartX - 50 && currentCarIndex < carInventory.length - getVisibleCards()) {
+                    currentCarIndex++;
+                    updateCarouselPosition();
+                }
+                if (touchEndX > touchStartX + 50 && currentCarIndex > 0) {
+                    currentCarIndex--;
+                    updateCarouselPosition();
+                }
+            }
+
+            // Responsive recalculation
+            window.addEventListener('resize', debounce(() => {
+                currentCarIndex = Math.min(currentCarIndex, carInventory.length - getVisibleCards());
+                updateCarouselPosition();
+            }, 250));
+        }
+
+        // ============================================
+        // TESTIMONIALS SLIDER
+        // ============================================
+
+        function renderTestimonials() {
+            elements.testimonialSlider.innerHTML = testimonials.map((testimonial, index) => `
+                <div class="testimonial-item ${index === 0 ? 'active' : ''}" data-index="${index}">
+                    <p class="testimonial-text">${testimonial.text}</p>
+                    <div class="testimonial-author">${testimonial.author}</div>
+                    <div class="testimonial-role">${testimonial.role}</div>
+                </div>
+            `).join('');
+
+            elements.testimonialDots.innerHTML = testimonials.map((_, index) => `
+                <button class="testimonial-dot ${index === 0 ? 'active' : ''}" data-index="${index}" aria-label="Go to testimonial ${index + 1}"></button>
+            `).join('');
+
+            // Add click handlers to dots
+            elements.testimonialDots.querySelectorAll('.testimonial-dot').forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    goToTestimonial(index);
+                    resetTestimonialTimer();
+                });
+            });
+        }
+
+        function goToTestimonial(index) {
+            const items = elements.testimonialSlider.querySelectorAll('.testimonial-item');
+            const dots = elements.testimonialDots.querySelectorAll('.testimonial-dot');
+
+            items.forEach(item => item.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            items[index].classList.add('active');
+            dots[index].classList.add('active');
+
+            currentTestimonialIndex = index;
+        }
+
+        function nextTestimonial() {
+            const nextIndex = (currentTestimonialIndex + 1) % testimonials.length;
+            goToTestimonial(nextIndex);
+        }
+
+        function startTestimonialAutoPlay() {
+            testimonialInterval = setInterval(nextTestimonial, 5000);
+        }
+
+        function resetTestimonialTimer() {
+            clearInterval(testimonialInterval);
+            if (isAutoPlaying) {
+                startTestimonialAutoPlay();
+            }
+        }
+
+        function initTestimonials() {
+            renderTestimonials();
+            startTestimonialAutoPlay();
+
+            // Pause on hover
+            elements.testimonialSlider.addEventListener('mouseenter', () => {
+                clearInterval(testimonialInterval);
+            });
+
+            elements.testimonialSlider.addEventListener('mouseleave', () => {
+                if (isAutoPlaying) {
+                    startTestimonialAutoPlay();
+                }
+            });
+        }
+
+        // ============================================
+        // CONTACT FORM
+        // ============================================
+
+        function initContactForm() {
+            elements.contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    interest: document.getElementById('interest').value,
+                    message: document.getElementById('message').value
+                };
+
+                // Simulate form submission
+                console.log('Form submitted:', formData);
+
+                // Show success message
+                alert('Thank you for your interest! Our concierge team will contact you within 24 hours to schedule your exclusive test drive experience.');
+
+                // Reset form
+                elements.contactForm.reset();
+            });
+        }
+
+        // ============================================
+        // SCROLL ANIMATIONS
+        // ============================================
+
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            elements.fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        function init() {
+            initNavigation();
+            initCarousel();
+            initTestimonials();
+            initContactForm();
+            initScrollAnimations();
+
+            // Performance optimization: Preload critical images
+            carInventory.slice(0, 3).forEach(car => {
+                const img = new Image();
+                img.src = car.image;
+            });
+
+            console.log('Elite Autos website initialized successfully');
+        }
+
+        // Start application when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // ============================================
+        // PERFORMANCE MONITORING (Development)
+        // ============================================
+
+        if (window.performance && window.performance.timing) {
+            window.addEventListener('load', () => {
+                const perfData = window.performance.timing;
+                const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+                console.log(`Page load time: ${pageLoadTime}ms`);
+            });
+        }
+    </script>
+</body>
+</html>
